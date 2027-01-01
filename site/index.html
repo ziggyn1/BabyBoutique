@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="demo">PREVIEW · Nume, imagini și produse demonstrative</div>
+<div class="demo">MAGAZIN DE TEST · Produse și prețuri demonstrative</div>
 <header class="header">
  <a class="wordmark" href="#acasa" aria-label="Alintelle, acasă">ALINTELLE<span>ATELIER DE BOTEZ</span></a>
  <nav aria-label="Navigare"><a href="#colectie">Colecția</a><a href="#colectie" data-filter="trusou">Trusouri</a><a href="#colectie" data-filter="cutie">Cutii de botez</a><a href="#poveste">Povestea noastră</a></nav>
@@ -27,9 +27,9 @@
 </section>
 <section class="story" id="poveste"><div class="photo story-image" role="img" aria-label="Detaliu de broderie pe țesătură"></div><div class="story-copy"><p class="eyebrow">DIN ATELIERUL NOSTRU</p><h2>Fiecare fir spune<br>o poveste.</h2><p>Un nume brodat, o fundă aleasă cu grijă, un motiv care te face să zâmbești. Lucruri mici, care rămân aproape de suflet mult timp după ziua botezului.</p><a class="text-link" href="#colectie">Alege un model pentru micuțul tău</a></div></section>
 </main>
-<footer><span class="wordmark">ALINTELLE<span>ATELIER DE BOTEZ</span></span><p>Concept demonstrativ. Nu se preiau comenzi sau plăți reale.</p></footer>
+<footer><span class="wordmark">ALINTELLE<span>ATELIER DE BOTEZ</span></span><p>Atelier de trusouri și cutii de botez. <a href="/admin.html">Administrare</a></p></footer>
 <dialog id="product-dialog"><div id="product-detail"></div></dialog>
-<dialog id="selection-dialog"><div class="dialog-body"><div class="dialog-top"><h2>Selecția ta</h2><button class="close" data-close="selection-dialog" aria-label="Închide">×</button></div><p class="muted">Acesta este un coș demonstrativ. Nu se trimite nicio comandă.</p><div id="selection"></div><button class="button" data-close="selection-dialog">Continuă explorarea</button></div></dialog>
+<dialog id="selection-dialog"><div class="dialog-body"><div class="dialog-top"><h2>Selecția ta</h2><button class="close" data-close="selection-dialog" aria-label="Închide">×</button></div><p class="muted" id="basket-note">Comandă cu plata ramburs.</p><div id="selection"></div><div id="checkout"></div><button class="button" data-close="selection-dialog">Continuă explorarea</button></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
 </body></html>

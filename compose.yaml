@@ -1,0 +1,38 @@
+services:
+  database:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: alintelle
+      POSTGRES_USER: alintelle
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a unique database password}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U alintelle -d alintelle"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+  shop:
+    build: .
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?Set PostgreSQL connection URL}
+      ALINTELLE_ADMIN_PASSWORD: ${ALINTELLE_ADMIN_PASSWORD:?Set an admin password of at least 12 chars}
+      ALINTELLE_DEMO: ${ALINTELLE_DEMO:-1}
+      ALINTELLE_ACCEPT_ORDERS: ${ALINTELLE_ACCEPT_ORDERS:-0}
+      ALINTELLE_COOKIE_SECURE: ${ALINTELLE_COOKIE_SECURE:-1}
+      ALINTELLE_ORIGIN: ${ALINTELLE_ORIGIN:?Set exact HTTPS origin}
+      ALINTELLE_DATA: /app/data
+    volumes:
+      - shopdata:/app/data
+    depends_on:
+      database:
+        condition: service_healthy
+    # Bind local-only for a host-side reverse proxy; if Traefik is a container,
+    # use a scoped shared external proxy network instead, without publishing DB.
+    ports:
+      - "127.0.0.1:${ALINTELLE_PORT:-8201}:8000"
+    restart: unless-stopped
+volumes:
+  pgdata:
+  shopdata:
